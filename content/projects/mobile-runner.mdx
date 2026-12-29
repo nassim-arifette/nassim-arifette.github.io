@@ -1,0 +1,20 @@
+---
+title: "Mobile Runner"
+date: "2026-12-28"
+priority: 2
+category: project
+description: "Run Android emulators and iPhone simulators side by side and compare each step of a test in one browser window."
+tags: ["Developer Tools", "Mobile Testing", "Rust", "MCP"]
+links: {"github":"https://github.com/nassim-arifette/mobile-runner","demo":"https://github.com/nassim-arifette/mobile-runner/blob/main/assets/demo/mobile-runner-showcase.gif"}
+preview: {"type":"image","src":"/media/mobile-runner.png","width":2060,"height":1302,"alt":"Studio displays six iPhone simulators above six Android emulators.","caption":"Twelve devices running on one Linux machine. The two test apps on the right both show a count of three."}
+---
+
+## One test across two platforms
+
+If a test passes on Android and fails on iPhone, I want to see where the screens first diverge. I built Mobile Runner so I could watch both phones live in Studio, run the same steps on each, and compare the results. I can also tap, swipe or type directly on either screen.
+
+## Sharing a session with an agent
+
+The command line and the MCP server connect to the same devices as Studio. An agent can inspect the visible controls before tapping. When I take over a phone in Studio, Mobile Runner blocks the agent's input on that device until I hand it back.
+
+On macOS, Mobile Runner uses Xcode Simulator. iPhone support on Linux and Windows is experimental. The [setup guide](https://github.com/nassim-arifette/mobile-runner#quick-start) covers the requirements for each platform.
