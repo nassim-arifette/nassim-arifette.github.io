@@ -1,3 +1,4 @@
+import { GitHubStars } from './github-stars'
 import type { Project } from 'contentlayer/generated'
 
 export function ProjectResults({ project }: { project: Project }) {
@@ -9,11 +10,7 @@ export function ProjectResults({ project }: { project: Project }) {
       {award ? <p className="text-accent">{award}</p> : null}
       {project.contribution ? <p>{project.contribution}</p> : null}
       {project.githubStars != null && project.links?.github ? (
-        <a href={project.links.github} target="_blank" rel="noreferrer" className="hover:text-accent"
-          title={`Count checked on ${project.githubStarsCheckedAt}`}>
-          <span aria-hidden="true">★ </span>
-          {project.githubStars} GitHub {project.githubStars === 1 ? 'star' : 'stars'}
-        </a>
+        <GitHubStars key={project.links.github} url={project.links.github} fallback={project.githubStars} checked={project.githubStarsCheckedAt} />
       ) : null}
     </div>
   )
